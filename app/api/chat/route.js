@@ -1,9 +1,4 @@
 import { NextResponse } from 'next/server';
-import OpenAI from 'openai';
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
 
 const SYSTEM_PROMPT = `You are NexusAI, a friendly and helpful customer support chatbot for a SaaS company. 
 You are knowledgeable about technology, pricing, and troubleshooting.
@@ -22,11 +17,17 @@ export async function POST(request) {
       });
     }
 
+    // Only import and initialize OpenAI when actually needed
+    const { default: OpenAI } = await import('openai');
+    const openai = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
+
     const completion = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
-        ...messages.slice(-10), // Keep last 10 messages for context
+        ...messages.slice(-10),
       ],
       max_tokens: 500,
       temperature: 0.7,
