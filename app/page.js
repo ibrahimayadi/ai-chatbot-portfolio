@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import ReactMarkdown from 'react-markdown';
+import SimpleMarkdown from '../components/SimpleMarkdown';
 
 const DEMO_RESPONSES = {
   greeting: "Hello! Welcome to **NexusAI**. I'm your intelligent support assistant. I can help you with:\n\n- **Product questions** — features, pricing, compatibility\n- **Technical support** — troubleshooting, setup guides\n- **Account management** — billing, subscriptions, settings\n- **General inquiries** — anything else you need!\n\nHow can I help you today?",
@@ -73,7 +73,7 @@ function Message({ role, content }) {
           <p className="text-sm leading-relaxed">{content}</p>
         ) : (
           <div className="text-sm leading-relaxed">
-            <ReactMarkdown>{content}</ReactMarkdown>
+            <SimpleMarkdown content={content} />
           </div>
         )}
       </div>
